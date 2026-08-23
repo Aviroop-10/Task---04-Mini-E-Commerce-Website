@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart - ShopMini</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome CDN for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-55 min-h-screen flex flex-col justify-between">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-900 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center">
+          <a href="index.html" class="flex items-center text-white font-bold text-xl tracking-wider">
+            <i class="fas fa-shopping-bag text-indigo-500 mr-2"></i>ShopMini
+          </a>
+        </div>
+        <div class="flex items-center">
+          <a href="cart.html" class="relative text-gray-300 hover:text-white mr-6 transition">
+            <i class="fas fa-shopping-cart text-lg"></i>
+            <span id="cart-count" class="absolute -top-2 -right-3 bg-indigo-600 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center font-bold hidden">0</span>
+          </a>
+          <div id="auth-links" class="flex items-center">
+            <!-- Dynamic auth links -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <h2 class="text-3xl font-extrabold text-gray-900 mb-8">Your Shopping Cart</h2>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+      
+      <!-- Cart Items (2 Columns wide on desktop) -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="bg-white rounded-2xl shadow-md border border-gray-150 p-6">
+          <div id="cart-empty" class="text-center py-12 hidden">
+            <i class="fas fa-shopping-basket text-gray-300 text-5xl mb-4"></i>
+            <h3 class="text-lg font-bold text-gray-900">Your cart is empty</h3>
+            <p class="text-gray-500 mt-1">Fill it with some awesome products!</p>
+            <a href="index.html" class="mt-6 inline-block bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg font-semibold transition">Start Shopping</a>
+          </div>
+
+          <div id="cart-items-container" class="divide-y divide-gray-200">
+            <!-- Dynamic Cart Items go here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Checkout / Summary (1 Column wide on desktop) -->
+      <div class="space-y-6">
+        <!-- Summary Box -->
+        <div class="bg-white rounded-2xl shadow-md border border-gray-150 p-6">
+          <h3 class="text-lg font-bold text-gray-900 border-b pb-4 mb-4">Order Summary</h3>
+          <div class="space-y-4">
+            <div class="flex justify-between text-sm text-gray-600 font-medium">
+              <span>Items Total:</span>
+              <span id="items-total-qty">0 items</span>
+            </div>
+            <div class="flex justify-between border-t pt-4 text-base font-bold text-gray-900">
+              <span>Est. Total:</span>
+              <span id="cart-total-price">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkout Form Box -->
+        <div class="bg-white rounded-2xl shadow-md border border-gray-150 p-6">
+          <h3 class="text-lg font-bold text-gray-900 border-b pb-4 mb-4">Checkout Details</h3>
+          
+          <!-- Not Logged In CTA -->
+          <div id="checkout-auth-cta" class="text-center py-4 space-y-4 hidden">
+            <p class="text-sm text-gray-500 font-medium"><i class="fas fa-lock text-indigo-500 mr-1.5"></i>You need to login to complete checkout.</p>
+            <a href="login.html" class="w-full inline-block text-center bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2.5 px-4 rounded-lg shadow transition">
+              Sign In to Checkout
+            </a>
+          </div>
+
+          <!-- Checkout Form -->
+          <form id="checkout-form" class="space-y-4 hidden">
+            <div>
+              <label for="shipping-address" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Shipping Address</label>
+              <textarea id="shipping-address" required rows="3" class="appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="123 Main St, Apartment 4B, City, Country"></textarea>
+            </div>
+            <div>
+              <label for="phone-number" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Phone Number</label>
+              <input id="phone-number" type="tel" required class="appearance-none rounded-lg relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="+1 (555) 019-2834">
+            </div>
+            
+            <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transition flex items-center justify-center gap-2">
+              <i class="fas fa-check-circle"></i> Place Order
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order History (Only shown when logged in) -->
+    <div id="orders-section" class="mt-16 bg-white rounded-2xl shadow-md border border-gray-150 p-6 md:p-8 hidden">
+      <h3 class="text-2xl font-bold text-gray-900 mb-6 border-b pb-4"><i class="fas fa-clipboard-list text-indigo-500 mr-2.5"></i>Your Order History</h3>
+      
+      <div id="orders-loading" class="flex justify-center py-6">
+        <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+      </div>
+
+      <div id="orders-empty" class="text-center py-6 hidden">
+        <p class="text-gray-500 font-medium">You haven't placed any orders yet.</p>
+      </div>
+
+      <div id="orders-container" class="space-y-6 hidden">
+        <!-- Dynamic Orders list -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Features Section -->
+  <section class="bg-slate-900 border-t border-slate-800 text-gray-300 py-8 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+        <!-- Feature 1 -->
+        <div class="flex flex-col md:flex-row items-center gap-4">
+          <div class="text-indigo-400 text-3xl">
+            <i class="fas fa-truck"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-base">Free Express Shipping</h4>
+            <p class="text-sm text-gray-400 mt-0.5">On all orders over $100</p>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="flex flex-col md:flex-row items-center gap-4">
+          <div class="text-indigo-400 text-3xl">
+            <i class="fas fa-shield-halved"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-base">Secure Checkout</h4>
+            <p class="text-sm text-gray-400 mt-0.5">100% Protected Data</p>
+          </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="flex flex-col md:flex-row items-center gap-4">
+          <div class="text-indigo-400 text-3xl">
+            <i class="fas fa-arrows-rotate"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-base">30-Day Easy Returns</h4>
+            <p class="text-sm text-gray-400 mt-0.5">Hassle-free guarantee</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-gray-400 py-12 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
+        <!-- Brand Col -->
+        <div class="space-y-4">
+          <a href="index.html" class="flex items-center text-white font-bold text-xl tracking-wider">
+            <i class="fas fa-shopping-bag text-indigo-500 mr-2"></i>ShopMini
+          </a>
+          <p class="text-sm leading-relaxed text-gray-400">
+            Your premier destination for high-performance tech, fashion, and lifestyle essentials with effortless shopping.
+          </p>
+        </div>
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+            <li><a href="index.html" class="hover:text-white transition">All Products</a></li>
+            <li><a href="cart.html" class="hover:text-white transition">Shopping Cart</a></li>
+          </ul>
+        </div>
+        <!-- Categories -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Categories</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="index.html" class="hover:text-white transition">Electronics</a></li>
+            <li><a href="index.html" class="hover:text-white transition">Apparel</a></li>
+            <li><a href="index.html" class="hover:text-white transition">Accessories</a></li>
+          </ul>
+        </div>
+        <!-- Help -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Need Help?</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li class="text-white font-semibold">support@shopmini.demo</li>
+            <li class="text-gray-400">Mon - Fri: 9:00 AM - 6:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Copyright Row -->
+      <div class="border-t border-slate-900 pt-8 text-center text-sm text-gray-500">
+        <p>&copy; 2026 ShopMini. Built by Aviroop Saha.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

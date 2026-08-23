@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Mini E-Commerce</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome CDN for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col justify-between">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-900 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center">
+          <a href="index.html" class="flex items-center text-white font-bold text-xl tracking-wider">
+            <i class="fas fa-shopping-bag text-indigo-500 mr-2"></i>ShopMini
+          </a>
+        </div>
+        <div class="flex items-center">
+          <a href="cart.html" class="relative text-gray-300 hover:text-white mr-6 transition">
+            <i class="fas fa-shopping-cart text-lg"></i>
+            <span id="cart-count" class="absolute -top-2 -right-3 bg-indigo-600 text-white rounded-full text-xs w-5 h-5 flex items-center justify-center font-bold hidden">0</span>
+          </a>
+          <div id="auth-links" class="flex items-center">
+            <!-- Dynamic auth content goes here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Register Form Box -->
+  <main class="flex-grow flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full space-y-8 bg-white p-8 rounded-2xl shadow-xl">
+      <div>
+        <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Create a new account</h2>
+        <p class="mt-2 text-center text-sm text-gray-600">
+          Or
+          <a href="login.html" class="font-medium text-indigo-600 hover:text-indigo-500">
+            sign in to your existing account
+          </a>
+        </p>
+      </div>
+      <form class="mt-8 space-y-6" id="register-form">
+        <div class="rounded-md shadow-sm -space-y-px">
+          <div class="mb-4">
+            <label for="username" class="block text-sm font-semibold text-gray-700 mb-1">Username</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                <i class="fas fa-user"></i>
+              </span>
+              <input id="username" name="username" type="text" required class="appearance-none rounded-lg relative block w-full pl-10 px-3 py-2 border border-gray-300 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="Username">
+            </div>
+          </div>
+          <div class="mb-4">
+            <label for="email-address" class="block text-sm font-semibold text-gray-700 mb-1">Email address</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                <i class="fas fa-envelope"></i>
+              </span>
+              <input id="email-address" name="email" type="email" required autocomplete="email" class="appearance-none rounded-lg relative block w-full pl-10 px-3 py-2 border border-gray-300 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="mb-4">
+            <label for="password" class="block text-sm font-semibold text-gray-700 mb-1">Password</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                <i class="fas fa-lock"></i>
+              </span>
+              <input id="password" name="password" type="password" required class="appearance-none rounded-lg relative block w-full pl-10 px-3 py-2 border border-gray-300 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="••••••••">
+            </div>
+          </div>
+          <div class="mb-6">
+            <label for="confirm-password" class="block text-sm font-semibold text-gray-700 mb-1">Confirm Password</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                <i class="fas fa-shield-halved"></i>
+              </span>
+              <input id="confirm-password" name="confirmPassword" type="password" required class="appearance-none rounded-lg relative block w-full pl-10 px-3 py-2 border border-gray-300 placeholder-gray-400 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 focus:z-10 sm:text-sm" placeholder="••••••••">
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <button type="submit" class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-lg text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition">
+            Register
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- Features Section -->
+  <section class="bg-slate-900 border-t border-slate-800 text-gray-300 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+        <!-- Feature 1 -->
+        <div class="flex flex-col md:flex-row items-center gap-4">
+          <div class="text-indigo-400 text-3xl">
+            <i class="fas fa-truck"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-base">Free Express Shipping</h4>
+            <p class="text-sm text-gray-400 mt-0.5">On all orders over $100</p>
+          </div>
+        </div>
+        <!-- Feature 2 -->
+        <div class="flex flex-col md:flex-row items-center gap-4">
+          <div class="text-indigo-400 text-3xl">
+            <i class="fas fa-shield-halved"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-base">Secure Checkout</h4>
+            <p class="text-sm text-gray-400 mt-0.5">100% Protected Data</p>
+          </div>
+        </div>
+        <!-- Feature 3 -->
+        <div class="flex flex-col md:flex-row items-center gap-4">
+          <div class="text-indigo-400 text-3xl">
+            <i class="fas fa-arrows-rotate"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-white text-base">30-Day Easy Returns</h4>
+            <p class="text-sm text-gray-400 mt-0.5">Hassle-free guarantee</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-gray-400 py-12 border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
+        <!-- Brand Col -->
+        <div class="space-y-4">
+          <a href="index.html" class="flex items-center text-white font-bold text-xl tracking-wider">
+            <i class="fas fa-shopping-bag text-indigo-500 mr-2"></i>ShopMini
+          </a>
+          <p class="text-sm leading-relaxed text-gray-400">
+            Your premier destination for high-performance tech, fashion, and lifestyle essentials with effortless shopping.
+          </p>
+        </div>
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+            <li><a href="index.html" class="hover:text-white transition">All Products</a></li>
+            <li><a href="cart.html" class="hover:text-white transition">Shopping Cart</a></li>
+          </ul>
+        </div>
+        <!-- Categories -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Categories</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="index.html" class="hover:text-white transition">Electronics</a></li>
+            <li><a href="index.html" class="hover:text-white transition">Apparel</a></li>
+            <li><a href="index.html" class="hover:text-white transition">Accessories</a></li>
+          </ul>
+        </div>
+        <!-- Help -->
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Need Help?</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li class="text-white font-semibold">support@shopmini.demo</li>
+            <li class="text-gray-400">Mon - Fri: 9:00 AM - 6:00 PM</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Copyright Row -->
+      <div class="border-t border-slate-900 pt-8 text-center text-sm text-gray-500">
+        <p>&copy; 2026 ShopMini. Built by Aviroop Saha.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
